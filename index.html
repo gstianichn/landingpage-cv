@@ -5,686 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cantika Gustiani — Junior Web Developer</title>
   <meta name="description" content="Portofolio dan CV interaktif Cantika Gustiani, Junior Web Developer dengan fokus pada Laravel, SQLite, dan UI/UX Desain." />
-  <style>
-    /* =========================================
-       1. CSS VARIABLES (LIGHT & DARK MODE)
-       ========================================= */
-    :root {
-      --bg-body: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-surface-alt: #f1f5f9;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
-      --linkedin: #0a66c2;
-      --linkedin-hover: #004182;
-      --border: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --max-width: 1080px;
-      --transition: 0.2s ease;
-    }
-
-    body.dark-mode {
-      --bg-body: #0b1120;
-      --bg-surface: #111827;
-      --bg-surface-alt: #1e293b;
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --accent-border: rgba(96, 165, 250, 0.35);
-      --whatsapp: #22c55e;
-      --whatsapp-hover: #16a34a;
-      --linkedin: #38bdf8;
-      --linkedin-hover: #0ea5e9;
-      --border: #1f2937;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    /* =========================================
-       2. RESET & BASE STYLES
-       ========================================= */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      background-color: var(--bg-body);
-      color: var(--text-primary);
-      line-height: 1.65;
-      transition: background-color var(--transition), color var(--transition);
-      overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    section {
-      padding: 72px 0;
-    }
-
-    .section-header {
-      margin-bottom: 36px;
-    }
-
-    .section-eyebrow {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    /* =========================================
-       3. BUTTONS
-       ========================================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
-      text-align: center;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--text-primary);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--bg-surface-alt);
-      border-color: var(--text-muted);
-    }
-
-    .btn-whatsapp {
-      background-color: var(--whatsapp);
-      color: #ffffff;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: var(--whatsapp-hover);
-    }
-
-    .btn-linkedin {
-      background-color: var(--linkedin);
-      color: #ffffff;
-    }
-
-    .btn-linkedin:hover {
-      background-color: var(--linkedin-hover);
-    }
-
-    .btn-sm {
-      padding: 8px 14px;
-      font-size: 0.85rem;
-    }
-
-    /* =========================================
-       4. HEADER / NAVBAR
-       ========================================= */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      transition: background-color var(--transition), border-color var(--transition);
-    }
-
-    .navbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      gap: 16px;
-    }
-
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      display: inline-block;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: color var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface-alt);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-    }
-
-    .theme-toggle:hover {
-      border-color: var(--accent);
-    }
-
-    /* =========================================
-       5. HERO SECTION (SPLIT + FOTO)
-       ========================================= */
-    .hero {
-      padding: 72px 0 80px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      align-items: center;
-      gap: 48px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero-badge-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--whatsapp);
-    }
-
-    .hero-name {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
-    }
-
-    .hero-role {
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 18px;
-    }
-
-    .hero-value {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      max-width: 560px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-photo-wrapper {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-photo-frame {
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 4 / 5;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 4px solid var(--bg-surface);
-      box-shadow: var(--shadow-md);
-      background-color: var(--bg-surface-alt);
-    }
-
-    .hero-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
-    /* =========================================
-       6. ABOUT SECTION (3 KALIMAT)
-       ========================================= */
-    .about-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 36px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .about-text {
-      font-size: 1.08rem;
-      line-height: 1.85;
-      color: var(--text-secondary);
-      max-width: 780px;
-    }
-
-    .about-text strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* =========================================
-       7. SKILLS SECTION (TAG PER KATEGORI)
-       ========================================= */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .skill-group {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .skill-group-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill-tag {
-      display: inline-block;
-      padding: 6px 13px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-    }
-
-    /* =========================================
-       8. PROJECTS SECTION (GRID 3 KARTU)
-       ========================================= */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .project-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-    }
-
-    .project-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background-color: var(--bg-surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .project-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .project-thumb-full {
-      background-color: #faf9f6;
-    }
-
-    .project-thumb-full img {
-      object-fit: contain;
-    }
-
-    .project-body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .project-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
-
-    .project-desc {
-      font-size: 0.93rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      flex: 1;
-    }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .project-tech span {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background-color: var(--bg-surface-alt);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .project-links {
-      display: flex;
-      gap: 10px;
-    }
-
-    .project-links .btn {
-      flex: 1;
-    }
-
-    /* =========================================
-       9. CONTACT SECTION (WA + LINKEDIN + FORM)
-       ========================================= */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .contact-info-card,
-    .contact-form-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .contact-info-card h3,
-    .contact-form-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .contact-info-card p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-    }
-
-    .contact-direct-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .contact-meta {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .contact-meta a {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .contact-meta a:hover {
-      text-decoration: underline;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-      background-color: var(--bg-body);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      transition: border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    textarea.form-control {
-      min-height: 115px;
-      resize: vertical;
-    }
-
-    .form-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
-
-    /* =========================================
-       10. FOOTER
-       ========================================= */
-    .footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    /* =========================================
-       11. RESPONSIVE MOBILE (<= 768px)
-       ========================================= */
-    @media (max-width: 768px) {
-      .container {
-        padding: 0 18px;
-      }
-
-      section {
-        padding: 52px 0;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero {
-        padding: 40px 0 56px;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .hero-photo-wrapper {
-        order: -1;
-      }
-
-      .hero-photo-frame {
-        max-width: 240px;
-        aspect-ratio: 1 / 1;
-        border-radius: 50%;
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .hero-value {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .about-card {
-        padding: 24px;
-      }
-
-      .skills-grid,
-      .projects-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-info-card,
-      .contact-form-card {
-        padding: 22px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--surface:#fff;--ink:#0c1f4a;--soft:#46547a;--blue:#0b5cc4;--red:#b70d10;--line:#c9d4ea}
+body.dark-mode{--bg:#08122b;--surface:#0f1d40;--ink:#eef3ff;--soft:#b4c1e0;--blue:#6aa8ff;--line:#263860}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+.container{max-width:1120px;margin:auto;padding:0 24px}
+:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
+.navbar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+.navbar-inner,.nav-right,.nav-links{display:flex;align-items:center;gap:22px}
+.navbar-inner{justify-content:space-between;min-height:64px}
+.brand{font-weight:800;font-size:1.2rem;text-decoration:none}
+.nav-links{list-style:none}.nav-links a{text-decoration:none;font-weight:500}.nav-links a:hover{color:var(--blue)}
+.theme-toggle{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--red);color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:stretch}
+.hero-content{align-self:center;padding:56px 0}
+.hero-name{font-size:clamp(3.2rem,10vw,7.5rem);font-weight:800;line-height:.92;margin-bottom:24px}
+.hero-role{font-size:1.5rem;font-weight:700}
+.hero-value{max-width:48ch;margin:8px 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-badge{margin-top:24px;font-size:.9rem}
+.hero-photo-wrapper{position:relative;min-height:540px}
+.hero-photo-wrapper img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.btn{display:inline-block;font:inherit;font-weight:600;text-align:center;text-decoration:none;padding:12px 22px;border-radius:6px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+body.dark-mode .btn-primary{color:#08122b}
+.btn-outline{background:none;color:var(--ink)}
+.hero .btn{background:#fff;border-color:#fff;color:#0c1f4a}.hero .btn-outline{background:none;color:#fff}
+.btn-whatsapp{background:#146c34;border-color:#146c34}.btn-linkedin{background:#0a66c2;border-color:#0a66c2}
+section:not(.hero){padding:80px 0}
+.section-title{font-size:clamp(2rem,4vw,3rem);margin-bottom:32px}
+.about-text{font-size:clamp(1.2rem,2.2vw,1.6rem);line-height:1.6;max-width:44ch}
+.about-text strong{color:var(--blue)}
+#skills{background:var(--surface)}
+.skill-group{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:1.1rem}
+.projects-grid{display:grid;gap:56px}
+.project-card{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+.project-thumb{aspect-ratio:16/9;background:#faf9f6;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.project-thumb img{width:100%;height:100%;object-fit:contain}
+.project-title{font-size:2rem;margin-bottom:10px}
+.project-desc{color:var(--soft)}
+.project-tech{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 0 22px;font-weight:600;font-size:.9rem}
+.project-links{display:flex;gap:10px}
+#contact{background:#0c1f4a;color:#fff;--ink:#fff;--line:#3a4d7d}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact-direct-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.contact-meta{overflow-wrap:anywhere}
+.contact-form-card{background:#fff;color:#0c1f4a;border-radius:10px;padding:28px;--ink:#0c1f4a}
+.form-group{margin:16px 0}label{display:block;font-weight:600}
+.form-control{width:100%;font:inherit;padding:11px 12px;border:1px solid #8b9bbf;border-radius:6px;background:#fff;color:#0c1f4a}
+textarea{min-height:110px;resize:vertical}
+.contact-form-card .btn-primary{width:100%;background:#0b5cc4;border-color:#0b5cc4;color:#fff}
+.form-note{font-size:.85rem;margin-top:8px}
+.footer{padding:24px 0;font-size:.88rem;color:var(--soft)}
+@media(max-width:800px){
+.nav-right{gap:12px}.navbar-inner{flex-wrap:wrap;gap:0;padding-top:10px;padding-bottom:6px}
+.nav-right{display:contents}.navbar nav{order:3;width:100%}.nav-links{justify-content:space-between;font-size:.9rem;padding-top:6px}
+html{scroll-padding-top:104px}
+.hero-grid,.project-card,.contact-grid,.skill-group{grid-template-columns:1fr}
+.hero-grid{gap:0}.hero-content{padding:8px 0 40px}
+.hero-photo-wrapper{order:-1;min-height:400px}
+.hero-photo-wrapper img{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.project-card{gap:18px}section:not(.hero){padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
@@ -724,12 +114,8 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            <span>Cianjur &bull; Terbuka untuk Full-time, Part-time &amp; Freelance</span>
-          </div>
 
-          <h1 class="hero-name">Cantika Gustiani</h1>
+          <h1 class="hero-name">Cantika<br>Gustiani</h1>
           <p class="hero-role">Junior Web Developer</p>
           <p class="hero-value">
             Membangun aplikasi web full-stack menggunakan Laravel, SQLite, dan desain UI/UX yang responsif, fungsional, serta user-friendly.
@@ -739,15 +125,14 @@
             <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
             <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
           </div>
+          <p class="hero-badge">Berbasis di Cianjur, terbuka untuk full-time, part-time, dan freelance.</p>
         </div>
 
         <div class="hero-photo-wrapper">
-          <div class="hero-photo-frame">
-            <img
+          <img
               src="foto-profil.jpg"
               alt="Foto profil Cantika Gustiani"
             />
-          </div>
         </div>
       </div>
     </section>
@@ -758,8 +143,7 @@
     <section id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Tentang Saya</span>
-          <h2 class="section-title">Ringkas &amp; Siap Berkontribusi</h2>
+          <h2 class="section-title">Tentang saya</h2>
         </div>
 
         <div class="about-card">
@@ -778,8 +162,7 @@
     <section id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Keahlian</span>
-          <h2 class="section-title">Teknologi yang Dikuasai</h2>
+          <h2 class="section-title">Keahlian</h2>
         </div>
 
         <div class="skills-grid">
@@ -827,11 +210,35 @@
     <section id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Portofolio</span>
-          <h2 class="section-title">3 Proyek Pilihan</h2>
+          <h2 class="section-title">Proyek pilihan</h2>
         </div>
 
         <div class="projects-grid">
+          <!-- Proyek 3: ResepKu -->
+          <article class="project-card">
+            <div class="project-thumb project-thumb-full">
+              <img
+                src="project-resepku.jpg"
+                alt="Screenshot Proyek ResepKu"
+              />
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">ResepKu</h3>
+              <p class="project-desc">
+                Platform resep masakan Nusantara dengan pencarian cepat, panduan bertahap, kalkulator porsi dinamis, serta fitur favorit dan tulis resep.
+              </p>
+              <div class="project-tech">
+                <span>Laravel</span>
+                <span>HTML &amp; CSS</span>
+                <span>UI/UX Desain</span>
+              </div>
+              <div class="project-links">
+                <a href="https://resep-ku-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>
+                <a href="https://github.com/gstianichn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
+              </div>
+            </div>
+          </article>
+
           <!-- Proyek 1: App Travel -->
           <article class="project-card">
             <div class="project-thumb">
@@ -854,7 +261,6 @@
               </div>
               <div class="project-links">
                 <!-- Ganti href Live Demo jika sudah di-deploy -->
-                <a href="https://github.com/gstianichn/app-travel" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>
                 <a href="https://github.com/gstianichn/app-travel" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
               </div>
             </div>
@@ -882,33 +288,7 @@
               </div>
               <div class="project-links">
                 <!-- Ganti href Live Demo jika sudah di-deploy -->
-                <a href="https://github.com/gstianichn/hotel-booking" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>
                 <a href="https://github.com/gstianichn/hotel-booking" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Proyek 3: ResepKu -->
-          <article class="project-card">
-            <div class="project-thumb project-thumb-full">
-              <img
-                src="project-resepku.jpg"
-                alt="Screenshot Proyek ResepKu"
-              />
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">ResepKu</h3>
-              <p class="project-desc">
-                Platform resep masakan Nusantara dengan pencarian cepat, panduan bertahap, kalkulator porsi dinamis, serta fitur favorit dan tulis resep.
-              </p>
-              <div class="project-tech">
-                <span>Laravel</span>
-                <span>HTML &amp; CSS</span>
-                <span>UI/UX Desain</span>
-              </div>
-              <div class="project-links">
-                <a href="https://resep-ku-tawny.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo</a>
-                <a href="https://github.com/gstianichn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
               </div>
             </div>
           </article>
@@ -922,8 +302,7 @@
     <section id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Kontak</span>
-          <h2 class="section-title">Mari Berdiskusi</h2>
+          <h2 class="section-title">Mari berdiskusi</h2>
         </div>
 
         <div class="contact-grid">
@@ -990,7 +369,7 @@
                 ></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <button type="submit" class="btn btn-primary">
                 Kirim via WhatsApp
               </button>
               <p class="form-note">
