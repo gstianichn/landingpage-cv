@@ -1,0 +1,761 @@
+/* =========================================
+   1. CSS VARIABLES (DARK CRIMSON EDITORIAL & LIGHT)
+   ========================================= */
+:root {
+  --bg: #f8f7f6;
+  --surface: #ffffff;
+  --surface-alt: #f1eeee;
+  --ink: #111114;
+  --soft: #52525b;
+  --accent: #c81e1e;
+  --accent-hover: #dc2626;
+  --accent-soft: rgba(200, 30, 30, 0.1);
+  --accent-ink: #ffffff;
+  --line: #e4e1df;
+  --hero-glow: rgba(200, 30, 30, 0.14);
+  --watermark: rgba(200, 30, 30, 0.09);
+}
+
+body.dark-mode {
+  --bg: #09090b;
+  --surface: #121215;
+  --surface-alt: #1a1a1f;
+  --ink: #f4f4f5;
+  --soft: #a1a1aa;
+  --accent: #dc2626;
+  --accent-hover: #ef4444;
+  --accent-soft: rgba(220, 38, 38, 0.16);
+  --accent-ink: #ffffff;
+  --line: #27272a;
+  --hero-glow: rgba(220, 38, 38, 0.36);
+  --watermark: rgba(220, 38, 38, 0.2);
+}
+
+/* =========================================
+   2. RESET & BASE STYLES
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+}
+
+body {
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.hero-role {
+  font-family: 'Oswald', 'Bricolage Grotesque', system-ui, sans-serif;
+  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+.container {
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+section:not(.hero) {
+  padding: 76px 0;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-title::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   3. NAVBAR
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-inner,
+.nav-right,
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-inner {
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-links {
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soft);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+}
+
+/* =========================================
+   4. HERO SECTION (DARK CRIMSON EDITORIAL)
+   ========================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 72% 44%, var(--hero-glow) 0%, transparent 62%), var(--bg);
+  color: var(--ink);
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero::before {
+  content: 'PORTFOLIO';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(5.5rem, 20vw, 17rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--watermark);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: end;
+}
+
+.hero-content {
+  align-self: center;
+  padding: 28px 0;
+}
+
+.hero-name {
+  font-size: clamp(3.3rem, 7.2vw, 5.8rem);
+  font-weight: 700;
+  line-height: 0.94;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.hero-name::before {
+  content: "Hello, I'm";
+  display: block;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+.hero-role {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.hero-value {
+  max-width: 46ch;
+  margin: 12px 0 28px;
+  color: var(--soft);
+  font-size: 0.98rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-badge {
+  margin-top: 26px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-badge::before {
+  content: '✦';
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.hero-photo-wrapper {
+  position: relative;
+  min-height: 460px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(220, 38, 38, 0.32), transparent 72%);
+}
+
+.hero-photo-wrapper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  -webkit-mask-image: radial-gradient(ellipse 82% 88% at 50% 44%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 88% at 50% 44%, #000 60%, transparent 100%);
+}
+
+/* =========================================
+   5. BUTTONS
+   ========================================= */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.78rem;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-whatsapp {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-whatsapp:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-linkedin {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-linkedin:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================
+   6. ABOUT SECTION
+   ========================================= */
+#about {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-card {
+  background: linear-gradient(135deg, var(--accent-soft), var(--bg) 55%);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 32px;
+}
+
+.about-text {
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  line-height: 1.75;
+  max-width: 66ch;
+  text-align: justify;
+  color: var(--soft);
+}
+
+.about-text strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* =========================================
+   7. SKILLS SECTION (BOXED TAGS)
+   ========================================= */
+#skills {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+
+.skill-group:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-group-title {
+  color: var(--accent);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease;
+}
+
+.skill-tag:hover {
+  border-color: var(--accent);
+}
+
+/* =========================================
+   8. PROJECTS SECTION (3-COLUMN EDITORIAL)
+   ========================================= */
+#projects {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  counter-reset: project-counter;
+}
+
+.project-card {
+  counter-increment: project-counter;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.project-thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-thumb-full {
+  aspect-ratio: 16 / 10;
+  background: var(--surface-alt);
+}
+
+.project-thumb-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-title {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.project-title::before {
+  content: '0' counter(project-counter);
+  color: var(--accent);
+  margin-right: 10px;
+  font-weight: 700;
+}
+
+.project-desc {
+  color: var(--soft);
+  font-size: 0.92rem;
+  flex: 1;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0 18px;
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.project-tech span {
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+.project-links .btn {
+  flex: 1;
+}
+
+/* =========================================
+   9. CONTACT SECTION
+   ========================================= */
+#contact {
+  background: radial-gradient(circle at 15% 85%, var(--hero-glow) 0%, transparent 50%), var(--bg);
+  color: var(--ink);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-info-card,
+.contact-form-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.contact-info-card h3,
+.contact-form-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.contact-info-card p {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+.contact-direct-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.contact-meta {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.contact-meta a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-meta a:hover {
+  text-decoration: underline;
+}
+
+.form-group {
+  margin: 16px 0;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.form-control {
+  width: 100%;
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.contact-form-card .btn-primary {
+  width: 100%;
+}
+
+.form-note {
+  font-size: 0.82rem;
+  margin-top: 10px;
+  color: var(--soft);
+}
+
+/* =========================================
+   10. FOOTER
+   ========================================= */
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 0.85rem;
+  color: var(--soft);
+  text-align: center;
+}
+
+/* =========================================
+   11. RESPONSIVE MOBILE (<= 800px)
+   ========================================= */
+@media (max-width: 800px) {
+  .nav-right {
+    gap: 12px;
+    display: contents;
+  }
+
+  .navbar-inner {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+  }
+
+  .nav-links {
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding-top: 6px;
+  }
+
+  html {
+    scroll-padding-top: 104px;
+  }
+
+  .hero {
+    padding: 32px 0 44px;
+  }
+
+  .hero::before {
+    font-size: 5.5rem;
+    top: 12px;
+  }
+
+  .hero-grid,
+  .projects-grid,
+  .contact-grid,
+  .skill-group {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    gap: 24px;
+  }
+
+  .hero-content {
+    padding: 0;
+  }
+
+  .hero-photo-wrapper {
+    order: -1;
+    min-height: 360px;
+  }
+
+  .about-card {
+    padding: 22px;
+  }
+
+  section:not(.hero) {
+    padding: 56px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
